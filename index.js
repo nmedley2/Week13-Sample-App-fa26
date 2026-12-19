@@ -7,7 +7,14 @@ const app = express();
 const port = 3000;
 dotenv.config()
 
+//ALL SECRETS GO HERE API KEYS ETC SHOULDNT BE IN PUBLIC
 app.use(bodyParser.json());
+app.use(express.static(__dirname + "/public"))
+
+//Actually redirects to app:
+app.get('/', (req, res) => {
+  res.sendFile('public/customers.html', {root: __dirname})
+})
 
 // Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
